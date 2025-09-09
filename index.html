@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>سعد فون - المتجر الإلكتروني</title>
+<style>
+body { font-family: 'Arial', sans-serif; margin:0; padding:0; direction: rtl; background: #f5f5f5; }
+header { background: linear-gradient(135deg, #000000, #222222); color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.5);}
+header img { max-height: 500px; vertical-align: middle; border-radius: 10px;}
+nav { display: flex; justify-content: center; gap: 20px; margin: 10px 0; }
+nav a { color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+nav a:hover { color: #ffd700; }
+
+/* شريط العروض */
+.marquee { 
+  background: #ffd700; 
+  color: #000000; 
+  padding: 10px 0; 
+  overflow: hidden; 
+  position: relative; 
+  font-weight: bold; 
+  white-space: nowrap; /* مهم عشان النص يبقى في سطر واحد */
+}
+
+.marquee-content { 
+  display: inline-block; 
+  padding-left: 100%; 
+  animation: marquee 15s linear infinite; 
+}
+
+@keyframes marquee { 
+  0% { transform: translateX(0%); } 
+  100% { transform: translateX(-100%); } 
+}
+.container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; padding: 20px; }
+
+.product { background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding: 15px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+.product:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.2);}
+.product img { max-width: 100%; height: auto; border-radius: 10px; }
+.product h3 { margin: 10px 0 5px; font-size: 1.1em; color: #333; }
+.product p { color: #555; font-weight: bold; }
+.add-to-cart { margin-top: 10px; padding: 10px; background: #1E90FF; color: white; border: none; cursor: pointer; border-radius: 5px; transition: 0.3s; }
+.add-to-cart:hover { background: #105ca8; }
+
+.cart { position: fixed; top: 20px; left: 20px; background: #fff; border-radius: 10px; border: 1px solid #ccc; padding: 15px; width: 300px; max-height: 400px; overflow-y: auto; display: none; z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.3);}
+.cart h3 { margin-top: 0; text-align: center; }
+.cart-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95em; }
+.cart-total { font-weight: bold; margin-top: 10px; text-align: center; color: #1E90FF; }
+.show-cart-btn { position: fixed; top: 20px; right: 20px; padding: 12px 18px; background: #1E90FF; color: white; border: none; cursor: pointer; z-index: 1001; border-radius: 50px; font-size: 1.1em; transition: 0.3s; }
+.show-cart-btn:hover { background: #105ca8; }
+
+footer { background: #333; color: white; padding: 20px; text-align: center; margin-top: 20px; }
+.social { margin: 10px 0; }
+.social a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+.social a:hover { color: #ffd700; }
+.branches { margin-top: 10px; color: #ffd700; font-weight: bold; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="سعد فون">
+    <h1>سعد فون لجميع خدمات المحمول - المتجر الإلكتروني</h1>
+    <nav>
+        <a href="#">الرئيسية</a>
+        <a href="#">منتجات</a>
+        <a href="#">تواصل معنا</a>
+    </nav>
+</header>
+
+<div class="marquee">
+  <div class="marquee-content">
+    🔥 عروض اليوم: خصومات على جميع الأجهزة المحمولة والملحقات! سارع بالشراء 🔥
+  </div>
+
+<button class="show-cart-btn" onclick="toggleCart()">🛒 العربة</button>
+
+<div class="cart" id="cart">
+    <h3>عربة التسوق</h3>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total">الإجمالي: 0 جنيه</div>
+    <button onclick="checkout()" style="margin-top:10px;padding:10px 15px;background:#1E90FF;color:white;border:none;border-radius:5px;cursor:pointer;">الدفع</button>
+</div>
+
+<div class="container" id="product-container">
+    <!-- مثال للمنتجات -->
+    <div class="product">
+        <img src="https://image01.realme.net/general/20220307/1646633295536.jpg" alt="realme c35">
+        <h3>realme c35 4-128</h3>
+        <p>سعر: 5500 جنيه</p>
+        <button class="add-to-cart" onclick="addToCart('realme c35', 5500)">أضف إلى العربة</button>
+    </div>
+    <div class="product">
+        <img src="https://image01.realme.net/general/20231017/16975274874693fed5972dc50443b98e2ed5efd366ce0.png" alt="realme c53">
+        <h3> realme c53 6-128</h3>
+        <p>سعر: 6000 جنيه</p>
+        <button class="add-to-cart" onclick="addToCart(realme c53', 6000)">أضف إلى العربة</button>
+    </div>
+   <div class="product">
+        <img src="https://cdn.kalvo.com/uploads/img/gallery/64141-oppo-a3-4g-4.jpg" alt="oppo a3 6/128">
+        <h3> oppo a3 6-128</h3>
+        <p>سعر: 7800 جنيه</p>
+        <button class="add-to-cart" onclick="addToCart(oppo a3', 7800)">أضف إلى العربة</button>
+    </div>
+ <div class="product">
+        <img src="https://m.media-amazon.com/images/I/81cTuyhPqAL._AC_SL1500_.jpg" alt="samsung a04 ">
+        <h3> samsung a04 4/64</h3>
+        <p>سعر: 4200 جنيه</p>
+        <button class="add-to-cart" onclick="addToCart(samsung a04', 4200)">أضف إلى العربة</button>
+    </div>
+ <div class="product">
+        <img src="https://shop.samsung.com/ie/images/products/29847/34393/600x600/SM-A165FLGBEUB.png" alt="samsung a16 ">
+        <h3> samsung a16 6-128</h3>
+        <p>سعر: 7800 جنيه</p>
+        <button class="add-to-cart" onclick="addToCart(samsung a16', 7800)">أضف إلى العربة</button>
+    </div>
+<div class="product">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.YvHaXzUQ_oyA_eKgyn7q8wHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="oppo reno 12f">
+        <h3> oppo reno 12f 8-128</h3>
+        <p>سعر: 18000جنيه</p>
+        <button class="add-to-cart" onclick="addToCart(oppo reno 12f', 18000)">أضف إلى العربة</button>
+    </div>
+<div class="product">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.N8_XhI3_FPuV16G3JcYilgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="صب تايجر ">
+        <h3> صب تايجر tg-3100</h3>
+        <p>سعر: 850جنيه</p>
+        <button class="add-to-cart" onclick="addToCart(tg-3100', 850)">أضف إلى العربة</button>
+    </div>
+</div>
+
+<footer>
+    <p>العنوان: مدينة بدر - القاهرة</p>
+    <div class="branches">
+        الفروع: 
+الخزان بجوار كشري هند، 
+الخزان امام موقف العاصمة
+، شارع الجامعة الروسية بجوار فودافون
+، شارع الجامعة الروسية امام بوابة الجامعة
+، الزلزال بجوار طيور المحلاوي
+، الاسكان بجوار بشندي
+، مول مصر
+    </div>
+    <div class="social">
+        <a href="https://facebook.com/Sa3d.phone/" target="_blank">فيسبوك</a>
+        <a href="https://wa.me/01000440326" target="_blank">واتساب</a>
+    </div>
+    <p>طرق الدفع: فودافون كاش 01000440326 - فيزا</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+}
+
+function updateCart() {
+    const cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, index) => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+            <span>${item.name} - ${item.price} جنيه</span>
+            <button onclick="removeFromCart(${index})">❌</button>
+        `;
+        cartItems.appendChild(div);
+    });
+    document.getElementById('cart-total').innerText = 'الإجمالي: ' + total + ' جنيه';
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    const cartDiv = document.getElementById('cart');
+    cartDiv.style.display = cartDiv.style.display === 'none' ? 'block' : 'none';
+}
+
+function checkout() {
+    if(cart.length === 0){
+        alert('العربة فارغة');
+        return;
+    }
+    let products = cart.map(p => p.name).join(', ');
+    let total = cart.reduce((sum, p) => sum + p.price, 0);
+    alert(الدفع عبر فودافون كاش: 01000440326 أو فيزا\n\nالمنتجات: ${products}\nالإجمالي: ${total} جنيه);
+}
+</script>
+
+</body>
+</html>
